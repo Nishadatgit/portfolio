@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohamed Nishad KK, technical architect</title>
+<meta name="claude:search" content="Dark, animated portfolio website of a technical architect. A field of light dots bends and glows around the cursor, which morphs onto buttons. A small photo thumbnail opens a portrait. Four projects follow as full-height panels with animated system diagrams, then more work, experience, skills and contact links. Also: interactive personal site, resume page, CV.">
+<meta name="description" content="Technical architect from Kochi, India. Clinical AI in live use, document intelligence and offline-first systems.">
+<meta property="og:type" content="website"><meta property="og:title" content="Mohamed Nishad KK, technical architect"><meta property="og:description" content="Technical architect from Kochi, India. Clinical AI in live use, document intelligence and offline-first systems."><meta property="og:image" content="og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Nishad KK","jobTitle":"Technical Architect","worksFor":{"@type":"Organization","name":"Datamate Info Solutions"},"address":{"@type":"PostalAddress","addressLocality":"Kochi","addressRegion":"Kerala","addressCountry":"IN"},"knowsAbout":["Software architecture","Domain-driven design","Clinical AI","Document intelligence","Offline-first systems"],"sameAs":["https://www.linkedin.com/in/mohamed-nishad-kk-02908623a","https://github.com/Nishadatgit"]}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080b;--card:#0d0f14;--ink:#f3f5f8;--soft:#a3abb9;--line:#232833;--ice:#a9c8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 17px/1.6 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,68px)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.25}
+p{margin:0;max-width:58ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:6px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(2vw,20px)}
+#light{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:99px;border:1px solid #4a5263;background:rgb(10 13 20/.9);color:var(--ink);font:500 16px/1.2 Geist,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.btn:hover{border-color:var(--ink);background:rgb(28 36 54/.95)}
+.btn.on{background:var(--ink);border-color:var(--ink);color:#07080b}.btn.on:hover{background:var(--ice);border-color:var(--ice)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+.skip{position:fixed;left:16px;top:-80px;z-index:60;background:var(--ink);color:#07080b;padding:12px 18px;border-radius:10px}.skip:focus{top:12px}
+nav{position:fixed;z-index:10;inset:0 0 auto;transition:background .3s}
+nav.solid{background:rgb(7 8 11/.88);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;color:#cdd3de}nav a:hover{color:#fff}
+nav .links{display:flex;gap:28px}
+nav .me{font-weight:600;color:#fff}
+
+/* Opening */
+.hero{min-height:100svh;display:grid;align-content:end;padding-block:110px clamp(36px,7svh,76px)}
+.hero h1{font-size:clamp(44px,8.3vw,132px);line-height:.98;letter-spacing:-.055em;max-width:9.6em}
+.hero .low{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-top:clamp(36px,7svh,76px)}
+.who{display:flex;align-items:center;gap:20px}
+.who p{font-size:19px;line-height:1.45;max-width:36ch;color:#d5dae3}
+.face{position:relative;flex:none;width:76px;height:76px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid #5d7199;background:radial-gradient(circle at 50% 35%,#3d62ab,#111b33)}
+.face img{position:absolute;top:0;left:-46%;width:190%;max-width:none;height:auto;transform-origin:50% 30%;transition:scale .5s cubic-bezier(.16,1,.3,1)}
+.face:hover img{scale:1.09}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero .low{animation:up 1.3s cubic-bezier(.16,1,.3,1) both}.hero .low{animation-delay:.12s}}
+@keyframes up{from{opacity:.3;transform:translateY(46px)}}
+
+.who p,.list p,.time p,.time span,.skills li{text-shadow:0 0 3px #07080b,0 0 7px #07080b,0 0 12px #07080b,0 0 18px #07080b}
+
+/* Portrait pop-up */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:20px;border:0;background:none;color:var(--ink);overflow:hidden}
+dialog[open]{display:grid;place-items:center}
+dialog::backdrop{background:rgb(4 5 8/.82)}
+.card{position:relative;width:min(400px,100%);border-radius:28px;overflow:hidden;border:1px solid #33415f;background:radial-gradient(80% 60% at 50% 36%,#355a9f,#14203c 62%,#0b0e14)}
+.card img{display:block;width:100%;height:auto;max-height:62svh;object-fit:cover;object-position:50% 0;padding-top:26px}
+.card div{position:relative;padding:20px 22px 22px;background:#0d0f14;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.card b{display:block;white-space:nowrap;font-weight:500;font-size:clamp(17px,4.8vw,20px);letter-spacing:-.02em}.card span{color:var(--soft);font-size:16px}
+@media(prefers-reduced-motion:no-preference){dialog[open] .card{animation:pop .65s cubic-bezier(.16,1,.3,1)}dialog[open]::backdrop{animation:dim .4s}}
+@keyframes pop{from{transform:translate(var(--dx,0),var(--dy,0)) scale(.19);border-radius:50%}}
+@keyframes dim{from{opacity:0}}
+
+/* Cursor: a dot that tracks exactly and a ring that follows and wraps what it lands on */
+#dot,#ring{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:0}
+.fx #dot,.fx #ring{opacity:1}.fx,.fx *{cursor:none!important}
+#dot{width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;mix-blend-mode:difference}
+#ring{border:1px solid rgb(169 200 255/.75);display:grid;place-items:center;font-weight:500;font-size:14px;line-height:1.15;text-align:center;color:#07080b;transition:background .25s}
+#ring.say{background:var(--ice)}#ring.on{background:rgb(169 200 255/.12)}
+.fx:has(#ring.say) #dot{opacity:0}
+
+/* Statement, lit word by word */
+.state{padding-block:clamp(110px,20vh,220px)}
+.state p{font-size:clamp(28px,4.3vw,60px);line-height:1.18;letter-spacing:-.035em;font-weight:500;max-width:22em;text-wrap:pretty}
+.state i{font-style:normal;color:#6d7687;transition:color .5s}.state i.lit{color:var(--ink)}
+
+/* Projects */
+.work>h2{margin-bottom:44px}
+.panel{position:sticky;top:84px;min-height:min(740px,calc(100svh - 108px));margin-bottom:28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);transform-origin:50% 0}
+.panel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgb(120 165 255/.16),transparent)}
+.panel:hover::after{opacity:1}
+.panel .t{padding:clamp(26px,3.6vw,54px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.panel h3{font-size:clamp(29px,3.1vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+.panel .t p{color:var(--soft)}.panel .t h3+p{margin-top:20px;color:#d5dae3}
+.panel dl{margin:0;display:grid;gap:18px}.panel dt{font-weight:500}.panel dd{margin:2px 0 0;color:var(--soft)}
+.dia{position:relative;display:grid;place-items:center;padding:12px;background:radial-gradient(90% 80% at 55% 45%,#1b2a49,#0f1522 62%,#0b0e14)}
+.dia{perspective:1100px}.dia svg{width:100%;height:100%;max-height:650px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+.dia text{fill:var(--ink);font-size:14.5px;font-weight:500;text-anchor:middle}
+.dia text.s{fill:#a9b4c8;font-size:12px;font-weight:400}
+.dia rect.n{fill:#121824;stroke:#3a4760;stroke-width:1;transition:stroke .5s,fill .5s}
+.dia .live rect.n{fill:#22375f;stroke:var(--ice)}.dia .off{opacity:.62}.dia .off rect.n{stroke-dasharray:5 4}
+.dia path{fill:none;stroke:#3a4760;stroke-width:1.3;transition:opacity .5s}
+.dia path.p{stroke:#dceaff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:7 93;animation:go 2.4s linear infinite}
+.dia path.g{stroke:#6fa1ff;stroke-width:9;opacity:.24;stroke-linecap:round;stroke-dasharray:7 93;animation:go 2.4s linear infinite}
+.dia .mute .p,.dia .mute .g{opacity:0}.dia .mute path:first-child{stroke-dasharray:3 6}
+@keyframes go{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.dia .w{fill:var(--ice);transform-box:fill-box;transform-origin:center;animation:wv 1.1s ease-in-out infinite alternate}
+@keyframes wv{from{transform:scaleY(.25)}}
+.still *{animation-play-state:paused!important}
+
+/* More work */
+.solid2{position:relative}
+.sec{padding-block:clamp(90px,13vw,170px)}
+.list{margin-top:52px;border-bottom:1px solid var(--line)}
+.list article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 48px;padding:30px 0;border-top:1px solid var(--line)}
+.list h3{font-size:clamp(23px,2.3vw,32px);transition:color .3s}.list article:hover h3{color:var(--ice)}
+.list p{color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px 48px}
+.stick{position:sticky;top:120px;align-self:start}
+.time{position:relative;display:grid;gap:60px;padding-left:36px}
+.time::before,.time::after{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--line)}
+.time::after{background:linear-gradient(#dceaff,#6fa1ff);width:2px;transform-origin:top;transform:scaleY(var(--f,1))}
+.time div{display:grid;gap:8px}.time span{color:var(--ice)}.time p{color:var(--soft)}
+.time h3{font-size:26px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 36px;margin-top:52px}
+.skills ul{list-style:none;margin:16px 0 0;padding:0;color:var(--soft);display:grid;gap:7px}
+.end{min-height:100svh;display:grid;align-content:space-between;gap:60px;padding-block:clamp(130px,24vh,240px) 32px}
+.end h2{font-size:clamp(42px,7.4vw,112px);max-width:11em}
+.end .mail{display:inline-block;font-size:clamp(21px,2.6vw,34px);letter-spacing:-.02em;margin:34px 0 26px;text-underline-offset:.25em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.end small{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;font-size:15px;color:#c3cad6}
+.end small button{background:none;border:0;color:inherit;font:inherit;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .list article,.skills>div,.time>div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .panel{animation:back linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 60%}
+}}
+@keyframes rise{from{opacity:.25;transform:translateY(36px)}}
+@keyframes back{to{transform:scale(.96)}}
+
+@media(max-width:900px){
+  .hero .low{flex-direction:column;align-items:start}
+  .panel{position:relative;top:auto;grid-template-columns:minmax(0,1fr);min-height:0}
+  .dia{order:-1;padding:6px}
+  .dia text{font-size:15.5px}.dia text.s{font-size:14px}
+  .two,.list article{grid-template-columns:minmax(0,1fr)}.stick{position:static}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){nav .links{gap:18px}nav .links a:nth-child(-n+2){display:none}.panel{border-radius:20px}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dia *{animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<canvas id="light" aria-hidden="true"></canvas>
+<nav id="nav" aria-label="Main"><div class="wrap"><a class="me" href="#top">Mohamed Nishad KK</a><div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="resume.html">Resume</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero wrap" id="top">
+  <h1>Software architecture for work that can't stop</h1>
+  <div class="low">
+    <div class="who"><button class="face" id="face" type="button" aria-label="View photo of Mohamed Nishad" data-say="View photo"><img src="portrait.webp" width="1199" height="1222" alt=""></button>
+      <p>I'm Mohamed Nishad, a technical architect from Kochi, India. I design healthcare and AI products, from first idea to live use.</p></div>
+    <div class="row"><a class="btn on" href="#work">See my work</a><a class="btn" href="resume.html">View resume</a></div>
+  </div>
+</header>
+
+<section class="state wrap"><p id="state">An AI service fails mid-consultation. A restaurant loses its internet. A hotel needs what a hospital needed. I design products that expect all of it, then lead the teams that build them.</p></section>
+
+<main class="work wrap" id="work">
+  <h2>Selected work</h2>
+  <article class="panel"><div class="t"><div><h3>Clinical AI in live hospital use</h3><p>Doctor and patient simply talk. The system works out who said what and writes a structured clinical note into the hospital's own software.</p></div>
+    <dl><div><dt>Key decision</dt><dd>Connect to the services hospitals already run, instead of asking them to replace anything.</dd></div><div><dt>Built with</dt><dd>Real-time AI models, speaker diarization, .NET integration</dd></div></dl></div><div class="dia" id="d1"></div></article>
+  <article class="panel"><div class="t"><div><h3>One document reader, many industries</h3><p>A hospital needs supplier invoices read. A hotel needs passports. I designed one scanning product that takes different document types and connects to different systems.</p></div>
+    <dl><div><dt>Key decision</dt><dd>Put each system behind an interface and keep the AI model swappable, so a new document or client doesn't mean a new product.</dd></div><div><dt>Runs on</dt><dd>The client's own hardware, with local vision models and a job queue for busy periods</dd></div></dl></div><div class="dia" id="d2"></div></article>
+  <article class="panel"><div class="t"><div><h3>AI calls that retry themselves</h3><p>When a call to the AI model fails, the clinic shouldn't have to notice. A small Node.js layer catches the failure and retries it in another cloud region.</p></div>
+    <dl><div><dt>Key decision</dt><dd>Keep it simple: one lightweight service handles the switch, so no clinical app needs its own retry logic.</dd></div><div><dt>Outcome</dt><dd>In production, removing the rate-limit bottleneck from live clinical work</dd></div></dl></div><div class="dia" id="d0"></div></article>
+  <article class="panel"><div class="t"><div><h3>Billing that ignores internet outages</h3><p>A restaurant and canteen platform where every branch keeps selling offline, then catches up with head office when the line returns.</p></div>
+    <dl><div><dt>Key decision</dt><dd>Replicate data both ways, and keep modules separate so they can become services later.</dd></div><div><dt>Status</dt><dd>In development, on a shared Flutter codebase</dd></div></dl></div><div class="dia" id="d3"></div></article>
+</main>
+
+<div class="solid2">
+<section class="wrap sec"><h2>More systems I've shaped</h2><div class="list">
+  <article><h3>Dental records platform</h3><p>Led frontend architecture and co-designed the domain and API contracts for a modular platform with configurable clinical forms.</p></article>
+  <article><h3>Licensing and encryption</h3><p>Designed a signed software licence service, and end-to-end encryption for signatures travelling between apps and reporting servers.</p></article>
+  <article><h3>Accounting software</h3><p>Led the squad that delivered core accounting workflows, with firm module boundaries and rigorous reviews.</p></article>
+  <article><h3>Flutter design standards</h3><p>UI guidelines and a reusable web component catalog shared by several product teams.</p></article>
+  <article><h3>Healthcare and HR apps</h3><p>Built and shipped medical records, patient portal and HR mobile apps in Flutter.</p></article>
+</div></section>
+<section class="wrap sec two" id="experience" style="padding-top:0"><h2 class="stick">Developer to architect, in one company</h2><div class="time" id="time">
+  <div><span>Now</span><h3>Technical Architect, R&amp;D</h3><p>Datamate Info Solutions, a product company serving hospitals and hotels. In R&amp;D we engineer new products from scratch. I lead system design, domain modelling and code reviews, and join clients from first demo to rollout.</p></div>
+  <div><span>October 2022 to 2023</span><h3>Junior Application Developer</h3><p>Datamate Info Solutions, Kochi. Shipped cross-platform Flutter apps for healthcare and HR, then moved into R&amp;D.</p></div>
+  <div><span>May to September 2022</span><h3>Flutter Developer Intern</h3><p>Luminar Technolab, Kochi.</p></div>
+  <div><span>2019 to 2022</span><h3>Bachelor of Computer Applications</h3><p>GEMS Arts and Science College, Malappuram.</p></div>
+</div></section>
+<section class="wrap sec" id="skills" style="padding-top:0"><h2>Tools and methods</h2><div class="skills">
+  <div><h3>Architecture</h3><ul><li>Domain-driven design</li><li>Clean and hexagonal</li><li>Modular monoliths</li><li>Offline-first sync</li><li>Multi-region failover</li></ul></div>
+  <div><h3>AI and documents</h3><ul><li>Gemini Live, Vertex AI</li><li>Ollama, Qwen2.5-VL</li><li>LLM provider abstraction</li><li>Speaker diarization</li><li>On-premise extraction</li></ul></div>
+  <div><h3>Engineering</h3><ul><li>Flutter and Dart</li><li>Java 21, Spring Boot</li><li>Node.js, C# and .NET</li><li>PostgreSQL, Oracle, SQLite</li><li>Docker, Azure DevOps, GitHub Actions</li></ul></div>
+  <div><h3>Leadership</h3><ul><li>Leading engineering squads</li><li>Architecture and code reviews</li><li>Requirement discovery</li><li>Client demos and pre-sales</li><li>New product development</li></ul></div>
+</div></section>
+</div>
+
+<footer class="end wrap" id="contact"><div>
+  <h2>Let's design something that lasts</h2>
+  <a class="mail" href="mailto:nishadns321@gmail.com">nishadns321@gmail.com</a>
+  <div class="row"><button class="btn on" id="copy" type="button">Copy email</button><a class="btn" href="resume.html">Resume</a><a class="btn" href="https://www.linkedin.com/in/mohamed-nishad-kk-02908623a">LinkedIn</a><a class="btn" href="https://github.com/Nishadatgit">GitHub</a></div></div>
+  <small><span>Based in Kochi, India</span><button id="pause" type="button">Pause motion</button></small>
+</footer>
+
+<dialog id="photo" aria-label="Photo of Mohamed Nishad KK"><div class="card"><img src="portrait.webp" width="1199" height="1222" alt="Mohamed Nishad KK in a navy suit"><div><p><b>Mohamed Nishad KK</b><span>Technical architect, Kochi</span></p><button class="btn" id="shut" type="button">Close</button></div></div></dialog>
+<div id="ring" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let paused=still;
+
+/* System diagrams. node: id,x,y,label,sub  edge: from,to (drawn between box sides) */
+const W=124,H=62;
+const D=[
+ {say:'A failed AI call is retried automatically in a second or third cloud region',
+  n:[['app',12,189,'Clinical apps',''],['gw',178,189,'Retry layer','Node.js'],['r0',344,60,'Region one','Serving'],['r1',344,189,'Region two','Ready'],['r2',344,318,'Region three','Ready']],e:['app gw','gw r0','gw r1','gw r2']},
+ {say:'Two voices are separated, turned into a structured note and sent to the hospital system',
+  n:[['a',12,90,'Doctor','~'],['b',12,288,'Patient','~'],['s',178,189,'Who said what','Diarization'],['k',344,90,'Clinical note','Structured'],['h',344,288,'Hospital system','Already in place']],e:['a s','b s','s k','k h'],live:['s','k']},
+ {say:'Invoices, passports and other documents enter one reader, are processed by a swappable model and reach any connected system',
+  n:[['i',12,60,'Invoices','Hospitals'],['j',12,189,'Passports','Hotels'],['l',12,318,'More types',''],['g',178,189,'One reader','Queued jobs'],['m',344,90,'Vision model','Swappable'],['x',344,288,'Any system','Via interface']],e:['i g','j g','l g','g m','m x'],live:['g','m'],stack:'m'},
+ {say:'Three branches sync with head office. One loses its connection, keeps billing, then syncs again',
+  n:[['b0',12,60,'Branch A','In sync'],['b1',12,189,'Branch B','In sync'],['b2',12,318,'Branch C','In sync'],['s',178,189,'Replication','Both ways'],['o',344,189,'Head office','']],e:['b0 s','b1 s','b2 s','s o'],live:['o']}
+];
+const path=(a,b)=>{const ax=a[1],ay=a[2],bx=b[1],by=b[2];
+  if(ax===bx)return ay<by?`M${ax+W/2} ${ay+H}V${by}`:`M${ax+W/2} ${ay}V${by+H}`;
+  const x1=ax+W,y1=ay+H/2,y2=by+H/2,m=(x1+bx)/2;return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${bx} ${y2}`};
+D.forEach((d,k)=>{
+  const by=Object.fromEntries(d.n.map(n=>[n[0],n]));
+  const edges=d.e.map((e,i)=>{const [a,b]=e.split(' '),p=path(by[a],by[b]),s=`style="animation-delay:${-i*.7}s"`;return `<g data-e="${a}-${b}"><path d="${p}"/><path class="g" pathLength="100" ${s} d="${p}"/><path class="p" pathLength="100" ${s} d="${p}"/></g>`}).join('');
+  const nodes=d.n.map(([id,x,y,l,s])=>{
+    const back=d.stack===id?`<rect class="n" x="${x+12}" y="${y-14}" width="${W-24}" height="${H}" rx="13" opacity=".4"/><rect class="n" x="${x+6}" y="${y-7}" width="${W-12}" height="${H}" rx="13" opacity=".7"/>`:'';
+    const wave=s==='~'?Array.from({length:15},(_,i)=>`<rect class="w" x="${x+25+i*5}" y="${y+35}" width="2.4" height="${8+10*Math.abs(Math.sin(i*1.7+k+y))}" rx="1.2" style="animation-delay:${-(i*.23+y*.01)}s"/>`).join(''):'';
+    return `<g data-n="${id}" class="${(d.live||[]).includes(id)?'live':''}">${back}<rect class="n" x="${x}" y="${y}" width="${W}" height="${H}" rx="14"/><text x="${x+W/2}" y="${y+(s?27:36)}">${l}</text>${s==='~'?wave:s?`<text class="s" x="${x+W/2}" y="${y+46}">${s}</text>`:''}</g>`}).join('');
+  $('d'+k).innerHTML=`<svg viewBox="0 0 480 440" role="img" aria-label="${d.say}">${edges}${nodes}</svg>`;
+});
+const N=(k,id)=>$('d'+k).querySelector(`[data-n="${id}"]`),E=(k,id)=>$('d'+k).querySelector(`[data-e="${id}"]`);
+const setN=(g,cls,s)=>{g.setAttribute('class',cls);g.querySelector('.s').textContent=s};
+let step=1;
+const tick=()=>{
+  const full=step%3; // how many regions are failing
+  for(let i=0;i<3;i++){setN(N(0,'r'+i),i<full?'off':i===full?'live':'',i<full?'Call failed':i===full?'Serving':'Ready');E(0,'gw-r'+i).setAttribute('class',i===full?'':'mute')}
+  const cut=step%2===1;setN(N(3,'b1'),cut?'live':'',cut?'Offline, billing':'In sync');E(3,'b1-s').setAttribute('class',cut?'mute':'');
+  step++;
+};
+tick();setInterval(()=>{if(!paused&&!document.hidden)tick()},3200);
+
+/* Statement lights up with scroll */
+const st=$('state');st.innerHTML=st.textContent.split(' ').map(w=>`<i>${w}</i>`).join(' ');
+const words=[...st.children],tl=$('time'),nav=$('nav');
+const onScroll=()=>{
+  const h=innerHeight,r=st.getBoundingClientRect(),f=(h*.88-r.top)/(r.height+h*.32);
+  words.forEach((w,i)=>w.classList.toggle('lit',still||i/words.length<f));
+  const q=tl.getBoundingClientRect();tl.style.setProperty('--f',still?1:Math.max(0,Math.min(1,(h*.7-q.top)/q.height)).toFixed(3));
+  nav.classList.toggle('solid',scrollY>h*.5);
+};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* Portrait pop-up grows out of the thumbnail */
+const dlg=$('photo'),ring=$('ring'),dot=$('dot');
+$('face').onclick=()=>{const r=$('face').getBoundingClientRect();
+  dlg.style.setProperty('--dx',r.left+r.width/2-innerWidth/2+'px');dlg.style.setProperty('--dy',r.top+r.height/2-innerHeight/2+'px');
+  dlg.append(ring,dot);dlg.showModal()};
+$('shut').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.onclose=()=>{document.body.append(ring,dot);over=null};
+
+/* Pointer state shared by the cursor and the light */
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,root=document.documentElement;
+const P={x:innerWidth*.7,y:innerHeight*.35,seen:-1e9},R={x:P.x,y:P.y,w:26,h:26,r:13},rip={x:0,y:0,t:9};
+let over=null,moved=null;
+const release=()=>{if(moved){moved.style.translate='';moved=null}};
+addEventListener('pointermove',e=>{
+  P.x=e.clientX;P.y=e.clientY;P.seen=performance.now();
+  if(!fine||e.pointerType==='touch')return;
+  root.classList.toggle('fx',!paused);
+  over=e.target.closest?.('a,button')||null;
+  const pan=e.target.closest?.('.panel');
+  if(pan){const q=pan.getBoundingClientRect(),a=(P.x-q.left)/q.width,b=(P.y-q.top)/q.height;
+    pan.style.setProperty('--x',a*100+'%');pan.style.setProperty('--y',b*100+'%');
+    if(!paused){pan.style.setProperty('--ry',(a-.5)*4+'deg');pan.style.setProperty('--rx',(.5-b)*3+'deg')}}
+},{passive:true});
+document.addEventListener('pointerleave',()=>root.classList.remove('fx'));
+addEventListener('pointerdown',e=>{rip.x=e.clientX;rip.y=e.clientY;rip.t=0});
+const cursor=dt=>{
+  if(!root.classList.contains('fx'))return release();
+  const btn=over&&over.matches('.btn')?over:null;
+  if(moved!==btn)release();
+  let x=P.x,y=P.y,w=26,h=26,r=13;const say=over?.dataset.say;
+  if(btn){ // buttons lean towards the pointer
+    const cx=btn.offsetWidth/2,cy=btn.offsetHeight/2,old=btn.getBoundingClientRect(),[ox,oy]=(btn.style.translate||'0px 0px').split(' ').map(parseFloat);
+    const mx=(P.x-(old.left-ox+cx))*.07,my=(P.y-(old.top-(oy||0)+cy))*.09;btn.style.translate=`${mx.toFixed(1)}px ${my.toFixed(1)}px`;moved=btn;
+  }
+  if(say){w=h=86;r=43}
+  else if(over){const q=over.getBoundingClientRect();x=q.left+q.width/2;y=q.top+q.height/2;w=q.width+12;h=q.height+(btn?12:0);r=btn?h/2:12}
+  ring.className=say?'say':over?'on':'';ring.textContent=say||'';
+  const k=1-Math.exp(-dt*(over?20:24));
+  R.x+=(x-R.x)*k;R.y+=(y-R.y)*k;R.w+=(w-R.w)*k;R.h+=(h-R.h)*k;R.r+=(r-R.r)*k;
+  ring.style.cssText=`width:${R.w}px;height:${R.h}px;border-radius:${R.r}px;transform:translate(${R.x-R.w/2}px,${R.y-R.h/2}px)`;
+  dot.style.transform=`translate(${P.x}px,${P.y}px)`;
+};
+
+/* Light: a lattice of dots that bends and glows along the pointer's trail; clicks send a ripple */
+const cv=$('light'),gl=cv.getContext('webgl',{antialias:false,alpha:false}),M=6;
+let light=()=>{};
+if(gl){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 r;uniform vec3 p[${M}],c;uniform float t,k,y;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
+void main(){vec2 u=(gl_FragCoord.xy-.5*r)/r.y;float s=0.,wide=0.;vec2 g=vec2(0.);
+ for(int i=0;i<${M};i++){vec2 d=u-p[i].xy;float q=dot(d,d),e=exp(-q*85.)*p[i].z;s+=e;g+=d*e;wide+=exp(-q*7.)*p[i].z;}
+ vec2 e=u-c.xy;float L=length(e),w=exp(-pow((L-c.z*.95)*11.,2.))*max(0.,1.-c.z*.75);
+ g*=.1/max(s,.8);s=min(s,1.25);g-=e/max(L,.001)*w*.012*smoothstep(.02,.2,L);
+ float f=fb(u*1.5+fb(u*1.6+t*.06)*1.8+vec2(0.,-t*.05));
+ float cs=.0265;vec2 v=(u+vec2(0.,y)-g)/cs,id=floor(v);vec2 z=fract(v)-.5;
+ float tw=.5+.5*sin(t*1.1+h(id)*40.);
+ float lit=clamp(s*.6+w*.4,0.,1.);
+ float base=smoothstep(.36,.78,f)*(.35+.65*tw);
+ float rad=.045+.05*base+.15*lit,aa=1./(cs*r.y);
+ float o=smoothstep(rad+aa,rad-aa,length(z));
+ vec3 col=vec3(.027,.031,.043);
+ col+=vec3(.05,.11,.27)*(smoothstep(.3,.95,f)*.75*k+min(wide,4.)*.12*(.35+.65*k));
+ col+=vec3(.45,.62,1.)*o*base*.42*k;
+ col+=mix(vec3(.30,.50,1.),vec3(.86,.93,1.),lit)*o*lit*(.06+.5*k);
+ col+=(h(gl_FragCoord.xy+fract(t))-.5)/110.;gl_FragColor=vec4(col,1.);}`));
+  gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+    gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+    const U=Object.fromEntries(['r','p','c','t','k','y'].map(x=>[x,gl.getUniformLocation(pr,x)]));
+    const fit=()=>{const q=Math.min(devicePixelRatio||1,1.5,1920/Math.max(innerWidth,innerHeight));cv.width=innerWidth*q;cv.height=innerHeight*q;gl.viewport(0,0,cv.width,cv.height)};
+    addEventListener('resize',fit);fit();
+    const tr=Array.from({length:M},()=>({x:P.x,y:P.y})),buf=new Float32Array(M*3);let T=8;
+    const nx=x=>(x-innerWidth/2)/innerHeight,ny=y=>(innerHeight/2-y)/innerHeight;
+    light=(dt,now)=>{
+      if(!paused){T+=dt;rip.t+=dt;
+        const idle=fine?P.seen<0:now-P.seen>2500,gx=idle?innerWidth*(.6+.3*Math.sin(T*.42)):P.x,gy=idle?innerHeight*(innerWidth<=900?.23+.09*Math.sin(T*.67+1):.36+.2*Math.sin(T*.67+1)):P.y;
+        let ax=gx,ay=gy;tr.forEach((q,i)=>{const e=1-Math.exp(-dt*(i?26:idle?1.5:20));q.x+=(ax-q.x)*e;q.y+=(ay-q.y)*e;ax=q.x;ay=q.y})}
+      tr.forEach((q,i)=>{buf[i*3]=nx(q.x);buf[i*3+1]=ny(q.y);buf[i*3+2]=.36*(1-i/M)+.05});
+      const H=innerHeight,y=scrollY,left=root.scrollHeight-H-y;
+      gl.uniform2f(U.r,cv.width,cv.height);gl.uniform3fv(U.p,buf);gl.uniform3f(U.c,nx(rip.x),ny(rip.y),Math.min(rip.t,3));
+      gl.uniform1f(U.t,T);gl.uniform1f(U.y,-y/H*.35);gl.uniform1f(U.k,Math.max(1-y/H,1-left/(H*.8),.22));gl.drawArrays(gl.TRIANGLES,0,3)};
+  }
+}
+let last=performance.now();
+const loop=n=>{const dt=Math.max(0,Math.min(.1,(n-last)/1000));last=n;cursor(dt);light(dt,n);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+
+const label=()=>{$('pause').textContent=paused?'Play motion':'Pause motion';document.body.classList.toggle('still',paused&&!still)};label();
+$('pause').onclick=()=>{paused=!paused;if(paused)root.classList.remove('fx');label()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('nishadns321@gmail.com');$('copy').textContent='Email copied'}catch{$('copy').textContent='Select the address to copy'}setTimeout(()=>$('copy').textContent='Copy email',2500)};
+}
+</script>
+</body>
+</html>
