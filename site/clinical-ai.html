@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clinical AI case study, Mohamed Nishad KK</title>
+<meta name="claude:search" content="Case study page from a technical architect's portfolio about a voice assistant for doctors that drafts clinical notes on screen for approval. Dark layout with a step diagram, three feature descriptions and design decisions. Also: architecture write-up, project story.">
+<meta name="description" content="How I designed a voice assistant that drafts clinical notes on the doctor's screen and never saves without approval.">
+<meta property="og:type" content="article"><meta property="og:title" content="The AI drafts the note. The doctor decides."><meta property="og:description" content="How I designed a voice assistant that drafts clinical notes on the doctor's screen and never saves without approval."><meta property="og:url" content="https://nishadkk.vercel.app/clinical-ai.html"><meta property="og:image" content="https://nishadkk.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://nishadkk.vercel.app/clinical-ai.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080b;--card:#0d0f14;--ink:#f3f5f8;--soft:#b3bbc8;--line:#232833;--ice:#a9c8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(900px 620px at 78% -60px,#172a55,transparent) no-repeat var(--bg);color:var(--ink);font:400 18px/1.65 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(42px,7.2vw,104px);line-height:.99;max-width:10.5em}
+h1 span{display:block}
+h2{font-size:clamp(30px,3.7vw,50px)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.25}
+p{margin:0;max-width:60ch;color:var(--soft)}p+p{margin-top:18px}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:6px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(2vw,20px)}
+nav{position:sticky;top:0;z-index:5;background:rgb(7 8 11/.97);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:20px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:first-child{font-weight:600}nav a:hover{color:var(--ice)}
+header.wrap{padding-block:clamp(72px,13vh,150px) clamp(48px,8vh,90px)}
+.lead{font-size:clamp(20px,2vw,25px);line-height:1.5;color:#d5dae3;margin-top:36px;max-width:42em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:clamp(44px,8vh,80px) 0 0;border-top:1px solid var(--line);padding-top:24px}
+.facts dt{font-weight:500}.facts dd{margin:4px 0 0;color:var(--soft)}
+section{padding-block:clamp(56px,8vw,104px)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 48px}
+.key{background:var(--card);border:1px solid #33415f;border-radius:28px;padding:clamp(26px,4.4vw,64px);background:radial-gradient(70% 90% at 70% 30%,#17284e,#0d1220 70%)}
+.key p{color:#cbd4e4}
+.flow{list-style:none;margin:clamp(36px,5vw,60px) 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px}
+.flow li{position:relative;border:1px solid #3a4760;background:#121824;border-radius:16px;padding:18px 16px;font-size:16px;line-height:1.4;color:var(--soft)}
+.flow b{display:block;font-weight:500;font-size:18px;color:var(--ink);margin-bottom:4px}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:100%;top:50%;width:35px;height:1px;background:#54668c}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:10px;height:3px;margin-top:-1px;border-radius:3px;background:#dceaff;box-shadow:0 0 10px 2px #6fa1ff;animation:go 2.6s linear infinite}
+@keyframes go{0%{transform:translateX(0);opacity:0}12%,80%{opacity:1}100%{transform:translateX(25px);opacity:0}}
+.flow .gate{border-color:var(--ice);background:#22375f;color:#d5e2fa}
+.list article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 48px;padding:30px 0;border-top:1px solid var(--line)}
+.list{margin-top:44px;border-bottom:1px solid var(--line)}.list h3{font-size:clamp(23px,2.3vw,32px)}
+.next{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-block:56px 72px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:99px;background:var(--ink);color:#07080b;font-weight:500;font-size:16px;text-decoration:none}.btn:hover{background:var(--ice)}
+@media(max-width:900px){
+  .two,.list article{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr);gap:28px}
+  .flow li:not(:last-child)::before{left:32px;top:100%;width:1px;height:29px}
+  .flow li:not(:last-child)::after{left:31px;top:100%;width:3px;height:9px;margin:0;animation-name:down}
+}
+@keyframes down{0%{transform:translateY(0);opacity:0}12%,80%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow li::after{animation:none!important;opacity:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a href="index.html">Mohamed Nishad KK</a><a href="index.html#work">All work</a></div></nav>
+<header class="wrap">
+  <h1><span>The AI drafts the note.</span> <span>The doctor decides.</span></h1>
+  <p class="lead">A voice assistant that works on top of the health record system doctors already use. They speak, it fills in the screen, and nothing is saved until they approve it.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>I designed and built the solution on my own</dd></div>
+    <div><dt>Status</dt><dd>In live hospital use</dd></div>
+    <div><dt>Built with</dt><dd>Gemini as the main model, speaker diarization, Node.js</dd></div>
+  </dl>
+</header>
+<main>
+<section class="wrap two"><h2>Doctors were choosing between patients and notes</h2><div>
+  <p>Doctors typed every consultation into the electronic record by hand. It took time, and that time limited how many patients they could see in a day.</p>
+  <p>The way around it was to write less. Shorter notes made room for more patients, but left the record short of information. Whichever they chose, something was lost.</p>
+</div></section>
+
+<section class="wrap"><div class="key">
+  <h2>Fill the screen, never the database</h2>
+  <p style="margin-top:22px">This was the decision that shaped everything else. The assistant doesn't write to the hospital's database. It sits on top of the record system and communicates only through its screens, much as a person typing would.</p>
+  <ol class="flow">
+    <li><b>Doctor speaks</b>Alone or with the patient</li>
+    <li><b>AI drafts</b>Speech becomes clinical text</li>
+    <li><b>Screen fills in</b>Each part under its own heading</li>
+    <li class="gate"><b>Doctor reviews</b>Edits anything on the same screen</li>
+    <li><b>Doctor saves</b>Only then does it reach the record</li>
+  </ol>
+  <div class="two"><div><h3>What it gives</h3><p style="margin-top:8px">The doctor stays in control of the record. An AI mistake is a draft to correct, not an entry to find later. Saving still happens in the system they know.</p></div>
+  <div><h3>What it costs</h3><p style="margin-top:8px">The assistant depends on the screens it fills, so a change to a screen can mean a change to the assistant. For a clinical record, I think that is the right price.</p></div></div>
+</div></section>
+
+<section class="wrap"><h2>Three ways to use your voice</h2><div class="list">
+  <article><h3>Dictate</h3><p>The doctor speaks and the words appear as text, exactly as spoken.</p></article>
+  <article><h3>Just talk to the patient</h3><p>The assistant listens to the consultation, separates the doctor's voice from the patient's, and creates the notes from the conversation.</p></article>
+  <article><h3>Talk to the assistant</h3><p>The doctor holds a voice chat with the AI, which places each detail under the right heading on the complaints and examination screens.</p></article>
+</div></section>
+
+<section class="wrap two"><h2>The model is a part, not the product</h2><div>
+  <p>Gemini is the main model today, and it lets the assistant work in different languages. But model prices and quality keep changing, so I didn't want the product tied to one.</p>
+  <p>The system is designed so the model behind it can be switched, for cost or any other reason, without rebuilding the features doctors use.</p>
+</div></section>
+
+<section class="wrap two" style="padding-top:0"><h2>When an AI call fails, try somewhere else</h2><div>
+  <p>Calls to a cloud model sometimes fail or hit a rate limit, and a consultation can't wait for that. A small Node.js layer catches the failure and retries automatically in another cloud region.</p>
+  <p>It's deliberately simple. The retry logic lives in one place, so none of the features need their own.</p>
+</div></section>
+</main>
+<footer class="wrap next"><h3>Next: one document reader for many industries</h3><a class="btn" href="index.html#work">See all work</a></footer>
+</body>
+</html>

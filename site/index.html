@@ -32,7 +32,7 @@ a{color:inherit}
 
 .skip{position:fixed;left:16px;top:-80px;z-index:60;background:var(--ink);color:#07080b;padding:12px 18px;border-radius:10px}.skip:focus{top:12px}
 nav{position:fixed;z-index:10;inset:0 0 auto;transition:background .3s}
-nav.solid{background:rgb(7 8 11/.88);border-bottom:1px solid var(--line)}
+nav.solid{background:rgb(7 8 11/.97);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;color:#cdd3de}nav a:hover{color:#fff}
 nav .links{display:flex;gap:28px}
@@ -85,6 +85,7 @@ dialog::backdrop{background:rgb(4 5 8/.82)}
 .panel .t{padding:clamp(26px,3.6vw,54px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .panel h3{font-size:clamp(29px,3.1vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
 .panel .t p{color:var(--soft)}.panel .t h3+p{margin-top:20px;color:#d5dae3}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:500;color:var(--ice);text-underline-offset:.25em}.more:hover{color:#fff}
 .panel dl{margin:0;display:grid;gap:18px}.panel dt{font-weight:500}.panel dd{margin:2px 0 0;color:var(--soft)}
 .dia{position:relative;display:grid;place-items:center;padding:12px;background:radial-gradient(90% 80% at 55% 45%,#1b2a49,#0f1522 62%,#0b0e14)}
 .dia{perspective:1100px}.dia svg{width:100%;height:100%;max-height:650px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
@@ -160,8 +161,8 @@ dialog::backdrop{background:rgb(4 5 8/.82)}
 
 <main class="work wrap" id="work">
   <h2>Selected work</h2>
-  <article class="panel"><div class="t"><div><h3>Clinical AI in live hospital use</h3><p>Doctor and patient simply talk. The system works out who said what and writes a structured clinical note into the hospital's own software.</p></div>
-    <dl><div><dt>Key decision</dt><dd>Connect to the services hospitals already run, instead of asking them to replace anything.</dd></div><div><dt>Built with</dt><dd>Real-time AI models, speaker diarization, .NET integration</dd></div></dl></div><div class="dia" id="d1"></div></article>
+  <article class="panel"><div class="t"><div><h3>Clinical AI in live hospital use</h3><p>Doctor and patient simply talk. The assistant works out who said what and drafts the clinical note on the doctor's own screen.</p><a class="more" href="clinical-ai.html">Read the case study</a></div>
+    <dl><div><dt>Key decision</dt><dd>Fill the screen, never the database. Nothing is saved until the doctor has reviewed it.</dd></div><div><dt>Built with</dt><dd>Gemini, speaker diarization and Node.js, with a swappable model</dd></div></dl></div><div class="dia" id="d1"></div></article>
   <article class="panel"><div class="t"><div><h3>One document reader, many industries</h3><p>A hospital needs supplier invoices read. A hotel needs passports. I designed one scanning product that takes different document types and connects to different systems.</p></div>
     <dl><div><dt>Key decision</dt><dd>Put each system behind an interface and keep the AI model swappable, so a new document or client doesn't mean a new product.</dd></div><div><dt>Runs on</dt><dd>The client's own hardware, with local vision models and a job queue for busy periods</dd></div></dl></div><div class="dia" id="d2"></div></article>
   <article class="panel"><div class="t"><div><h3>AI calls that retry themselves</h3><p>When a call to the AI model fails, the clinic shouldn't have to notice. A small Node.js layer catches the failure and retries it in another cloud region.</p></div>
@@ -211,8 +212,8 @@ const W=124,H=62;
 const D=[
  {say:'A failed AI call is retried automatically in a second or third cloud region',
   n:[['app',12,189,'Clinical apps',''],['gw',178,189,'Retry layer','Node.js'],['r0',344,60,'Region one','Serving'],['r1',344,189,'Region two','Ready'],['r2',344,318,'Region three','Ready']],e:['app gw','gw r0','gw r1','gw r2']},
- {say:'Two voices are separated, turned into a structured note and sent to the hospital system',
-  n:[['a',12,90,'Doctor','~'],['b',12,288,'Patient','~'],['s',178,189,'Who said what','Diarization'],['k',344,90,'Clinical note','Structured'],['h',344,288,'Hospital system','Already in place']],e:['a s','b s','s k','k h'],live:['s','k']},
+ {say:'Two voices are separated and drafted as a note on screen, which the doctor reviews and saves',
+  n:[['a',12,90,'Doctor','~'],['b',12,288,'Patient','~'],['s',178,189,'Who said what','Diarization'],['k',344,90,'Draft note','On screen'],['h',344,288,'Doctor saves','After review']],e:['a s','b s','s k','k h'],live:['s','k']},
  {say:'Invoices, passports and other documents enter one reader, are processed by a swappable model and reach any connected system',
   n:[['i',12,60,'Invoices','Hospitals'],['j',12,189,'Passports','Hotels'],['l',12,318,'More types',''],['g',178,189,'One reader','Queued jobs'],['m',344,90,'Vision model','Swappable'],['x',344,288,'Any system','Via interface']],e:['i g','j g','l g','g m','m x'],live:['g','m'],stack:'m'},
  {say:'Three branches sync with head office. One loses its connection, keeps billing, then syncs again',
